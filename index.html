@@ -2204,7 +2204,7 @@ function ansBodyHTML(x){
   lines.forEach((l,i)=>{
     const imgs=byLine[i];
     if(!imgs){
-      if(PH.test(l)){ buf.push('<span class="ansshotnote">· 이 단계 화면은 확정답안에 없음</span>'); return; }
+      if(PH.test(l)){ if(!byLine[i-1]) buf.push('<span class="ansshotnote">· 이 단계 화면은 확정답안에 없음</span>'); return; }
       buf.push(esc(l)); return;
     }
     if(!PH.test(l)) buf.push(esc(l));
@@ -2217,7 +2217,7 @@ function ansBodyHTML(x){
 
 function ansTableHTML(x){
   const rows=x.rows||[];
-  if(!rows.length) return `<div class="ans"><div class="ttl">확정답안 · KcLep 화면${((D.ANSFIG||{})[x.id]||[]).length?` <span class="mut">화면 ${((D.ANSFIG||{})[x.id]||[]).length}장</span>`:""}</div>${ansBodyHTML(x)}</div>`;
+  if(!rows.length) return `<div class="ans"><div class="ttl">확정답안 · KcLep 화면${((D.ANSFIG||{})[x.id]||[]).length?` · <span class="mut">${((D.ANSFIG||{})[x.id]||[]).length}장</span>`:""}</div>${ansBodyHTML(x)}</div>`;
   let body='';
   rows.forEach((r,ri)=>{
     const n=Math.max(r.dr.length,r.cr.length);
@@ -2467,7 +2467,7 @@ function viewExecItem(id){
   </div>
   ${x.no?`<details style="margin-top:9px"><summary class="hint" style="cursor:pointer">입력 시 유의사항</summary><div class="thbox">${esc(x.no)}</div></details>`:''}
   <button class="btn block" data-act="exec-reveal" data-id="${id}" style="margin:10px 0">${shown?'정답 접기':'정답 보기'}</button>
-  ${shown?`<div class="ttl">확정답안 · KcLep 화면${((D.ANSFIG||{})[x.id]||[]).length?` <span class="mut">화면 ${((D.ANSFIG||{})[x.id]||[]).length}장</span>`:""}</div>${ansBodyHTML(x)}
+  ${shown?`<div class="ttl">확정답안 · KcLep 화면${((D.ANSFIG||{})[x.id]||[]).length?` · <span class="mut">${((D.ANSFIG||{})[x.id]||[]).length}장</span>`:""}</div>${ansBodyHTML(x)}
     ${x.rows.length?ansTableHTML(x):''}
     <div class="btngrid" style="margin-top:10px">
       <button class="btn ${rec&&rec.ok?'':'ghost'}" data-act="exec-grade" data-id="${id}" data-v="1">○ 맞혔어요</button>
