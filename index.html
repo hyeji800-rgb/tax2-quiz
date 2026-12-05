@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
 <title>혜지의 전산세무 2급</title>
-<meta name="app-build" content="tx2-2026-12-05.v3">
+<meta name="app-build" content="tx2-2026-12-05.v4">
 <script>try{var t=localStorage.getItem("tx2_theme_v1");if(t==="light"){document.documentElement.className="light";document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1872,7 +1872,7 @@ function cellHTML(o){
   const cls=(o.rec?(o.rec.ok?'ok':'no'):'');
   return `<button class="cell hasub ${cls}" data-act="${o.act}" ${o.id!=null?`data-id="${esc(o.id)}"`:''} aria-label="${esc(o.label||'')}">
     ${o.star?'<span class="cellfav" aria-hidden="true">⭐</span>':''}
-    ${o.memo?'<span class="cellmemo" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" focusable="false"><rect x=".55" y=".55" width="10.9" height="10.9" rx="2.7" fill="#2f7bea"/><path d="M3.5 4.15h5M3.5 6h5M3.5 7.85h3.1" stroke="#fff" stroke-width="1.25" stroke-linecap="round"/></svg></span>`:''}
+    ${o.memo?'<span class="cellmemo" aria-hidden="true"><svg viewBox="0 0 12 12" width="9" height="9" focusable="false"><rect x=".55" y=".55" width="10.9" height="10.9" rx="2.7" fill="#2f7bea"/><path d="M3.5 4.15h5M3.5 6h5M3.5 7.85h3.1" stroke="#fff" stroke-width="1.25" stroke-linecap="round"/></svg></span>':''}
     ${o.tag?`<span class="celltag" aria-hidden="true">${o.tag}</span>`:''}
     <span class="cellnum">${o.no}</span><span class="cellsub">${esc(o.sub||'')}</span></button>`;
 }
