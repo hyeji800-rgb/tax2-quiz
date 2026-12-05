@@ -567,7 +567,7 @@ function bind(){
   document.querySelectorAll('[data-memo]').forEach(b=>b.onclick=()=>{ const k=b.dataset.memo; S.memoOpen = (S.memoOpen===k?null:k); save(); render(); });
   const ms = $('#memoSave'); if(ms) ms.onclick=()=>{ const ta=$('#memoTa'); const k=S.memoOpen; if(ta&&k){ S.memo[k]=ta.value; S.memoOpen=null; save(); render(); } };
   // silmu
-  document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{ S.part=+b.dataset.part; S.round='all'; save(); render(); });
+  document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{ S.part=+b.dataset.part; const rs=SIL.filter(x=>x.p===S.part).map(x=>x.r); S.round=rs.length?Math.max(...rs):'all'; save(); render(); });
   document.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{ S.round=b.dataset.sr; save(); render(); });
   document.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{ const k=b.dataset.ans; S.open=S.open||{}; S.open[k]=!S.open[k]; save(); render(); });
   document.querySelectorAll('details.figD').forEach(d=>d.ontoggle=()=>{ const id=d.closest('[data-id]'); if(!id) return; const k=id.dataset.id; S.fig=S.fig||{}; S.fig[k]=d.open; });
