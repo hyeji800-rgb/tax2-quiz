@@ -218,7 +218,9 @@ function silRec(s, it){ return S.rec.sil[s.r+'-'+s.p+'-'+it.n]; }
 
 /* ══════════ 헤더·D-day ══════════ */
 function ddayText(){
-  const now = new Date(); const d = Math.ceil((EXAMDATE - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+  const now = new Date();
+  const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const d = Math.round((EXAMDATE - t0)/86400000);
   return d>0 ? 'D-'+d : (d===0?'D-DAY':'종료');
 }
 function paintHeader(){ $('#dday').textContent = ddayText(); }
