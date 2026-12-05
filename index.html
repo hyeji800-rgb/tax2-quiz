@@ -1671,6 +1671,11 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 :where(html.light) .accgrid .chipbtn.wrong{background:#fdecec;border-color:#dc2626;color:#b91c1c}
 :where(html.light) .injrow{border-top-color:#e2e8f0}
 :where(html.light) .hintbox b{color:#12233b}
+/* v8: ☁️ 동기화 상태 점 */
+.syncbtn{position:relative}
+.syncbtn.on{border-color:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.16)}
+.syncbtn.on::after{content:'';position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:#22c55e;border:1.5px solid #0b1118}
+:where(html.light) .syncbtn.on::after{border-color:#ffffff}
 /* ===== v7: 확정답안 케이렙 화면 캡처 ===== */
 .ansfig{margin:8px 0 4px;border:1px solid rgba(120,150,190,.28);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
 .ansfig img{display:block;width:100%;height:auto}
@@ -3085,10 +3090,14 @@ function injVerdict(m){
 }
 function calcInjNew(){
   const pool=INJ_POOL.filter(m=>m.kind!=='self');
-  const picked=[]; const used={};
-  while(picked.length<4){
+  const picked=[]; const used={}, rels={};
+  let guard=0;
+  while(picked.length<4 && guard++<200){
     const i=Math.floor(Math.random()*pool.length);
-    if(used[i]) continue; used[i]=1; picked.push(pool[i]);
+    if(used[i]) continue;
+    const m=pool[i];
+    if(rels[m.rel]) continue;   /* 배우자·부·모가 두 명 나오지 않게 */
+    used[i]=1; rels[m.rel]=1; picked.push(m);
   }
   const members=[INJ_POOL[0]].concat(picked).map((m,i)=>Object.assign({},m,{no:i+1}));
   ui.calc.inj={id:Date.now(), members:members, sel:{}, done:false};
@@ -3418,7 +3427,7 @@ function viewCalcVou(){
   const allOK=okKind&&okDr&&okCr;
   const chip=(a,side)=>{
     const on=(side==='dr'?pickedDr:pickedCr).indexOf(a)>=0;
-    let cls=on?'pick':'';
+    let cls=on?'picked':'';
     if(ui.calc.vou.checked){
       const truth=(side==='dr'?t.dr:t.cr).indexOf(a)>=0;
       if(truth) cls='right'; else if(on) cls='wrong'; else cls='';
@@ -3460,9 +3469,17 @@ const NAV=[['home','홈','M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10'],
 function renderTabs(){
   $('#tabs').innerHTML=NAV.map(([k,l,p])=>`<button data-act="tab" data-tab="${k}" class="${ui.tab===k?'on':''}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${l}</button>`).join('');
 }
+function syncHeaderDot(){
+  const el=$('#syncBtn'); if(!el||!el.classList) return;
+  const on=!!(SYNC.on&&SYNC.token&&SYNC.gistId);
+  try{ el.classList.toggle('on',on); }catch(e){}
+  try{ el.setAttribute('title', on?'기기 동기화 켜짐 · 마지막 저장 '+syncAgo(SYNC.at):'기기 동기화'); }catch(e){}
+  try{ el.setAttribute('aria-label', on?'기기 동기화 켜짐':'기기 동기화'); }catch(e){}
+}
 function renderHeader(){
   const d=$('#dday'); if(d) d.textContent='시험 '+ddayText();
   const tb=$('#themeBtn'); if(tb) tb.textContent=themeNow()==='light'?'🌙':'☀️';
+  try{ syncHeaderDot(); }catch(e){}
 }
 function render(){
   const v=$('#view'); let html='';
