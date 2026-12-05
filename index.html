@@ -2265,7 +2265,7 @@ function viewSolveItem(id){
     ${figBlockHTML(x)}
   </div>
   <button class="btn block" data-act="solve-reveal" data-id="${id}" style="margin:10px 0">${shown?'정답 접기':'정답 보기'}</button>
-  ${shown?`<div class="ttl">확정답안</div>${ansTableHTML(x)}
+  ${shown?`${ansTableHTML(x)}
     <div class="btngrid" style="margin-top:10px">
       <button class="btn ${rec&&rec.ok?'':'ghost'}" data-act="solve-grade" data-id="${id}" data-v="1">○ 맞혔어요</button>
       <button class="btn ${rec&&rec.ok===false?'':'ghost'}" data-act="solve-grade" data-id="${id}" data-v="0">× 틀렸어요</button>
