@@ -1651,6 +1651,26 @@ html.light .memolist .mgo{color:#1d4ed8;border-color:#d5e4f4}
 .accgrid .chipbtn.hit{background:rgba(34,197,94,.18);border-color:#22c55e;color:#57dd8b}
 .accgrid .chipbtn.miss{background:rgba(239,68,68,.16);border-color:#ef4444;color:#fca5a5}
 .calcnote{font-size:11px;color:#7f93a9;line-height:1.6;margin-top:8px}
+
+/* v8 보정: 라이트 모드 대비 */
+:where(html.light) .injwho b{color:#12233b}
+:where(html.light) .injwho small{color:#5c6c7e}
+:where(html.light) .cfield label{color:#4a5b73}
+:where(html.light) .cfield label small{color:#6b7b8d}
+:where(html.light) .bmhit{color:#5c6c7e}
+:where(html.light) .cres.ok{background:#eaf8ee;border-color:#b9e2c7}
+:where(html.light) .cres.no{background:#fdeeee;border-color:#f2c7c7}
+:where(html.light) .cres.ok .rt{color:#15803d}
+:where(html.light) .cres.no .rt{color:#b91c1c}
+:where(html.light) .cres .rs{color:#274258}
+.accgrid .chipbtn.picked{background:rgba(29,111,243,.2);border-color:#3b82f6;color:#a9ccff}
+.accgrid .chipbtn.right{background:rgba(34,197,94,.18);border-color:#22c55e;color:#57dd8b}
+.accgrid .chipbtn.wrong{background:rgba(239,68,68,.16);border-color:#ef4444;color:#fca5a5}
+:where(html.light) .accgrid .chipbtn.picked{background:#e6f0ff;border-color:#2563eb;color:#1c4ea3}
+:where(html.light) .accgrid .chipbtn.right{background:#e8f7ee;border-color:#15803d;color:#166534}
+:where(html.light) .accgrid .chipbtn.wrong{background:#fdecec;border-color:#dc2626;color:#b91c1c}
+:where(html.light) .injrow{border-top-color:#e2e8f0}
+:where(html.light) .hintbox b{color:#12233b}
 /* ===== v7: 확정답안 케이렙 화면 캡처 ===== */
 .ansfig{margin:8px 0 4px;border:1px solid rgba(120,150,190,.28);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
 .ansfig img{display:block;width:100%;height:auto}
@@ -3401,7 +3421,7 @@ function viewCalcVou(){
     let cls=on?'pick':'';
     if(ui.calc.vou.checked){
       const truth=(side==='dr'?t.dr:t.cr).indexOf(a)>=0;
-      if(truth&&on) cls='hit'; else if(truth&&!on) cls='hit'; else if(!truth&&on) cls='miss'; else cls='';
+      if(truth) cls='right'; else if(on) cls='wrong'; else cls='';
     }
     return `<button class="chipbtn ${cls}" data-act="calc-vou-pick" data-side="${side}" data-acc="${esc(a)}">${esc(a)}</button>`;
   };
